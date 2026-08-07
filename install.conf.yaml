@@ -4,8 +4,9 @@
       relink: true
 - link:
     ~/aliases.sh: aliases.sh 
-    ~/thinkpad.kbd: thinkpad.kbd
+    ~/.config/kanata/kanata.kbd: ./thinkpad.kbd
     ~/.gitconfig: .gitconfig
+    ~/.config/hypr/hyprland.lua: ./.config/hypr/hyprland.lua
     ~/.config/nvim/lua/:
         glob: true
         path: ./.config/nvim/lua/**
