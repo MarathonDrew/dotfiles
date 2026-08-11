@@ -3,12 +3,12 @@
       force: true
       relink: true
 - link:
-    ~/aliases.sh: aliases.sh 
-    ~/.config/kanata/kanata.kbd: ./thinkpad.kbd
-    ~/.gitconfig: .gitconfig
     ~/.config/hypr/hyprland.lua: ./.config/hypr/hyprland.lua
+    ~/.config/kanata/kanata.kbd: ./.config/kanata/kanata.kbd
     ~/.config/nvim/lua/:
         glob: true
         path: ./.config/nvim/lua/**
+    ~/.gitconfig: .gitconfig
     ~/.tmux.conf: ./.tmux.conf
+    ~/aliases.sh: aliases.sh 
   
