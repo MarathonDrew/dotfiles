@@ -10,7 +10,7 @@
 
     "modules-left": ["hyprland/workspaces", "hyprland/window"],
     "modules-center": ["clock"],
-    "modules-right": ["pulseaudio", "network", "cpu", "memory", "battery", "tray"],
+    "modules-right": ["pulseaudio", "network", "cpu", "memory", "battery", "tray", "custom/power"],
 
     "hyprland/workspaces": {
         "format": "{id}",
@@ -32,37 +32,44 @@
         "tooltip-format": "<tt>{calendar}</tt>"
     },
 
+    "pulseaudio": {
+        "format": "{icon}  VOL {volume}%",
+        "format-muted": "󰝟  VOL muted",
+        "format-icons": { "default": ["", "", ""] },
+        "on-click": "pavucontrol"
+    },
+
+    "network": {
+        "format-wifi": "  NET {signalStrength}%",
+        "format-ethernet": "󰈀  NET wired",
+        "format-disconnected": "󰤭  NET offline",
+        "tooltip-format": "{ifname}: {ipaddr}"
+    },
+
     "cpu": {
-        "format": "  {usage}%",
+        "format": "  CPU {usage}%",
         "interval": 5
     },
 
     "memory": {
-        "format": "  {percentage}%",
+        "format": "  RAM {percentage}%",
         "interval": 5
     },
 
     "battery": {
         "states": { "warning": 30, "critical": 15 },
-        "format": "{icon}  {capacity}%",
-        "format-charging": "  {capacity}%",
-        "format-plugged": "  {capacity}%",
+        "format": "{icon}  BAT {capacity}%",
+        "format-charging": "  BAT {capacity}%",
+        "format-plugged": "  BAT {capacity}%",
         "format-icons": ["", "", "", "", ""]
     },
 
-    "network": {
-        "format-wifi": "  {signalStrength}%",
-        "format-ethernet": "󰈀  wired",
-        "format-disconnected": "󰤭  offline",
-        "tooltip-format": "{ifname}: {ipaddr}"
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/power-menu.sh"
     },
 
-    "pulseaudio": {
-        "format": "{icon}  {volume}%",
-        "format-muted": "󰝟  muted",
-        "format-icons": { "default": ["", "", ""] },
-        "on-click": "pavucontrol"
-    },
 
     "tray": {
         "spacing": 10

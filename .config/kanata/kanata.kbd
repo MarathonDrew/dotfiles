@@ -30,6 +30,15 @@
 
   spc (tap-hold-release $tap-time $hold-time spc @arr)
 
+  ;; Caps: tap Escape, hold Control
+  cap (tap-hold-press $tap-time $hold-time esc lctl)
+  ;; Tab: tap Tab, hold Alt
+  tab (tap-hold-release $tap-time $hold-time tab lalt)
+  ;; Backtick: tap `, hold Hyper (Meta+Ctrl+Alt+Shift); Hyper+HJKL are arrows
+  hyp (tap-hold-release $tap-time $hold-time grv (multi lctl lalt lsft lmet (layer-while-held hyper)))
+  ;; Q: tap q, hold for HJKL arrows
+  q (tap-hold-release $tap-time $hold-time q (layer-while-held qarrows))
+
   a (tap-hold $tap-time $hold-time a lmet)
   s (tap-hold $tap-time $hold-time s lalt)
   d (tap-hold $tap-time $hold-time d lctl)
@@ -41,9 +50,9 @@
 )
 
 (deflayer base
-  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
-  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
-  esc  a    s    d    f    g    h    j    k    l    ;    '    ret
+  @hyp 1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  @tab @q   w    e    r    t    y    u    i    o    p    [    ]    \
+  @cap a    s    d    f    g    h    j    k    l    ;    '    ret
   lsft z    x    c    v    b    n    m    ,    .    /    rsft
   lalt lmet lctl           @spc           ralt rmet rctl
 )
@@ -56,6 +65,23 @@
   _    _    _              _              _    _    _
 )
 
+;; Hold Q
+(deflayer qarrows
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    left down up rght _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _              _              _    _    _
+)
+
+;; Hold backtick. unmod drops the Hyper modifiers so plain arrows are sent
+(deflayer hyper
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    (unmod left) (unmod down) (unmod up) (unmod rght) _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _              _              _    _    _
+)
 
 #|
 (defvar

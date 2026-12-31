@@ -3,11 +3,29 @@
       force: true
       relink: true
 - link:
-    ~/.config/hypr/hyprland.lua: ./.config/hypr/hyprland.lua
-    ~/.config/kanata/kanata.kbd: ./.config/kanata/kanata.kbd
+    ~/.config/btop/:
+        glob: true
+        path: ./.config/btop/**
+    ~/.config/hypr/:
+        glob: true
+        path: ./.config/hypr/**
+    ~/.config/kanata/:
+        glob: true
+        path: ./.config/kanata/**
+    ~/.config/nvim/init.lua: ./.config/nvim/init.lua
+    ~/.config/nvim/lazyvim.json: ./.config/nvim/lazyvim.json
+    ~/.config/nvim/lazy-lock.json: ./.config/nvim/lazy-lock.json
+    ~/.config/nvim/stylua.toml: ./.config/nvim/stylua.toml
+    ~/.config/nvim/.neoconf.json: ./.config/nvim/.neoconf.json
     ~/.config/nvim/lua/:
         glob: true
         path: ./.config/nvim/lua/**
+    ~/.config/waybar/:
+        glob: true
+        path: ./.config/waybar/**
+    ~/.config/zellij/:
+        glob: true
+        path: ./.config/zellij/**
     ~/.gitconfig: .gitconfig
     ~/.tmux.conf: ./.tmux.conf
     ~/aliases.sh: aliases.sh 

@@ -42,7 +42,10 @@ window#waybar {
 #network,
 #pulseaudio,
 #tray {
-    padding: 0 10px;
+    padding: 0 2px;
+}
+#battery {
+    padding-right: 14px;
 }
 
 #clock     { color: #f9e2af; }
@@ -51,6 +54,12 @@ window#waybar {
 #network   { color: #89dceb; }
 #pulseaudio{ color: #f5c2e7; }
 #battery   { color: #a6e3a1; }
+
+#custom-power {
+    color: #f38ba8;
+    padding: 0 12px;
+    font-size: 15px;
+}
 
 #battery.warning  { color: #fab387; }
 #battery.critical { color: #f38ba8; }
